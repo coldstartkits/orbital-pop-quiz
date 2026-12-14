@@ -1,12 +1,808 @@
 [
- {"question":"Which planet is the hottest?","options":["Mercury","Venus","Mars","Jupiter"],"answer":1,"note":"Venus is hotter than Mercury even though Mercury is closer to the Sun.","source":"https://spaceplace.nasa.gov/weather-on-other-planets/en/"},
- {"question":"Where would you find Olympus Mons?","options":["Venus","Earth","Mars","Neptune"],"answer":2,"note":"Olympus Mons, the largest volcano in the solar system, is on Mars.","source":"https://science.nasa.gov/mars/facts/"},
- {"question":"Which planet is the smallest in our solar system?","options":["Mercury","Mars","Venus","Earth"],"answer":0,"note":"Mercury is both the smallest planet and the closest one to the Sun.","source":"https://science.nasa.gov/solar-system/planets/"},
- {"question":"Jupiter and Saturn both have moons. Which one does Titan orbit?","options":["Jupiter","Neptune","Uranus","Saturn"],"answer":3,"note":"Titan is Saturn's largest moon.","source":"https://science.nasa.gov/saturn/moons/titan/"},
- {"question":"Which planet appears to spin on its side?","options":["Neptune","Uranus","Mercury","Jupiter"],"answer":1,"note":"Uranus tilts about 98 degrees, so it appears to spin sideways.","source":"https://science.nasa.gov/uranus/facts/"},
- {"question":"Which two planets have no moons?","options":["Mercury and Mars","Venus and Earth","Mercury and Venus","Earth and Mars"],"answer":2,"note":"Mercury and Venus are the only planets in our solar system without moons.","source":"https://science.nasa.gov/solar-system/solar-system-facts/"},
- {"question":"Which planet is home to the Great Red Spot?","options":["Jupiter","Saturn","Mars","Venus"],"answer":0,"note":"The Great Red Spot is a giant storm on Jupiter.","source":"https://science.nasa.gov/jupiter/jupiter-facts/"},
- {"question":"Which planet was the first located through mathematical predictions?","options":["Uranus","Saturn","Mars","Neptune"],"answer":3,"note":"Astronomers used mathematical predictions to locate Neptune.","source":"https://science.nasa.gov/neptune/neptune-facts/"},
- {"question":"Which planet do Phobos and Deimos orbit?","options":["Mercury","Mars","Earth","Neptune"],"answer":1,"note":"Phobos and Deimos are the two small moons of Mars.","source":"https://science.nasa.gov/mars/facts/"},
- {"question":"What is the largest object in the asteroid belt between Mars and Jupiter?","options":["Pluto","Mercury","Ceres","Triton"],"answer":2,"note":"Ceres is the largest object in the asteroid belt and the only dwarf planet in the inner solar system.","source":"https://science.nasa.gov/solar-system/planets/"}
+  {
+    "question": "Which planet is the hottest?",
+    "options": [
+      "Mercury",
+      "Venus",
+      "Mars",
+      "Jupiter"
+    ],
+    "answer": 1,
+    "note": "Venus is hotter than Mercury even though Mercury is closer to the Sun.",
+    "source": "https://spaceplace.nasa.gov/weather-on-other-planets/en/",
+    "tier": "easy"
+  },
+  {
+    "question": "Where would you find Olympus Mons?",
+    "options": [
+      "Venus",
+      "Earth",
+      "Mars",
+      "Neptune"
+    ],
+    "answer": 2,
+    "note": "Olympus Mons, the largest volcano in the solar system, is on Mars.",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which planet is the smallest in our solar system?",
+    "options": [
+      "Mercury",
+      "Mars",
+      "Venus",
+      "Earth"
+    ],
+    "answer": 0,
+    "note": "Mercury is both the smallest planet and the closest one to the Sun.",
+    "source": "https://science.nasa.gov/solar-system/planets/",
+    "tier": "easy"
+  },
+  {
+    "question": "Jupiter and Saturn both have moons. Which one does Titan orbit?",
+    "options": [
+      "Jupiter",
+      "Neptune",
+      "Uranus",
+      "Saturn"
+    ],
+    "answer": 3,
+    "note": "Titan is Saturn's largest moon.",
+    "source": "https://science.nasa.gov/saturn/moons/titan/",
+    "tier": "easy"
+  },
+  {
+    "question": "Which planet appears to spin on its side?",
+    "options": [
+      "Neptune",
+      "Uranus",
+      "Mercury",
+      "Jupiter"
+    ],
+    "answer": 1,
+    "note": "Uranus tilts about 98 degrees, so it appears to spin sideways.",
+    "source": "https://science.nasa.gov/uranus/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which two planets have no moons?",
+    "options": [
+      "Mercury and Mars",
+      "Venus and Earth",
+      "Mercury and Venus",
+      "Earth and Mars"
+    ],
+    "answer": 2,
+    "note": "Mercury and Venus are the only planets in our solar system without moons.",
+    "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which planet is home to the Great Red Spot?",
+    "options": [
+      "Jupiter",
+      "Saturn",
+      "Mars",
+      "Venus"
+    ],
+    "answer": 0,
+    "note": "The Great Red Spot is a giant storm on Jupiter.",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "Which planet was the first located through mathematical predictions?",
+    "options": [
+      "Uranus",
+      "Saturn",
+      "Mars",
+      "Neptune"
+    ],
+    "answer": 3,
+    "note": "Astronomers used mathematical predictions to locate Neptune.",
+    "source": "https://science.nasa.gov/neptune/neptune-facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Which planet do Phobos and Deimos orbit?",
+    "options": [
+      "Mercury",
+      "Mars",
+      "Earth",
+      "Neptune"
+    ],
+    "answer": 1,
+    "note": "Phobos and Deimos are the two small moons of Mars.",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "What is the largest object in the asteroid belt between Mars and Jupiter?",
+    "options": [
+      "Pluto",
+      "Mercury",
+      "Ceres",
+      "Triton"
+    ],
+    "answer": 2,
+    "note": "Ceres is the largest object in the asteroid belt and the only dwarf planet in the inner solar system.",
+    "source": "https://science.nasa.gov/solar-system/planets/",
+    "tier": "hard"
+  },
+  {
+    "question": "What is the largest planet in the solar system?",
+    "options": [
+      "Jupiter",
+      "Saturn",
+      "Neptune",
+      "Earth"
+    ],
+    "answer": 0,
+    "note": "Jupiter is the largest planet.",
+    "source": "https://science.nasa.gov/solar-system/planets/",
+    "tier": "easy"
+  },
+  {
+    "question": "Which planet is third from the Sun?",
+    "options": [
+      "Earth",
+      "Mars",
+      "Venus",
+      "Mercury"
+    ],
+    "answer": 0,
+    "note": "Earth is the third planet from the Sun.",
+    "source": "https://science.nasa.gov/solar-system/planets/",
+    "tier": "easy"
+  },
+  {
+    "question": "Which planet has the most distant orbit from the Sun?",
+    "options": [
+      "Neptune",
+      "Uranus",
+      "Saturn",
+      "Jupiter"
+    ],
+    "answer": 0,
+    "note": "Neptune is the eighth and most distant planet.",
+    "source": "https://science.nasa.gov/solar-system/planets/",
+    "tier": "easy"
+  },
+  {
+    "question": "How many planets are in the solar system?",
+    "options": [
+      "Eight",
+      "Six",
+      "Seven",
+      "Nine"
+    ],
+    "answer": 0,
+    "note": "NASA lists eight planets.",
+    "source": "https://science.nasa.gov/solar-system/planets/",
+    "tier": "easy"
+  },
+  {
+    "question": "What are Martian solar days called?",
+    "options": [
+      "Sols",
+      "Lunas",
+      "Cycles",
+      "AUs"
+    ],
+    "answer": 0,
+    "note": "Martian solar days are called sols.",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "Which planet comes just after Earth in order from the Sun?",
+    "options": [
+      "Mars",
+      "Venus",
+      "Jupiter",
+      "Mercury"
+    ],
+    "answer": 0,
+    "note": "Mars is fourth from the Sun, after Earth.",
+    "source": "https://science.nasa.gov/solar-system/planets/",
+    "tier": "easy"
+  },
+  {
+    "question": "What type of object is the Sun?",
+    "options": [
+      "A star",
+      "A gas-giant planet",
+      "A comet",
+      "A dwarf planet"
+    ],
+    "answer": 0,
+    "note": "The Sun is the solar system's only star.",
+    "source": "https://science.nasa.gov/sun/facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "Which galaxy contains our solar system?",
+    "options": [
+      "Milky Way",
+      "Andromeda",
+      "Triangulum",
+      "Sombrero"
+    ],
+    "answer": 0,
+    "note": "Our solar system is in the Milky Way.",
+    "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "Which planet is second largest?",
+    "options": [
+      "Saturn",
+      "Neptune",
+      "Uranus",
+      "Mars"
+    ],
+    "answer": 0,
+    "note": "Saturn ranks second in size.",
+    "source": "https://science.nasa.gov/saturn/facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "How is Pluto classified today?",
+    "options": [
+      "Dwarf planet",
+      "Gas giant",
+      "Moon",
+      "Comet"
+    ],
+    "answer": 0,
+    "note": "Pluto was reclassified as a dwarf planet in 2006.",
+    "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "What is a planet beyond our solar system called?",
+    "options": [
+      "An exoplanet",
+      "A planetoid ring",
+      "A moonlet",
+      "A solar flare"
+    ],
+    "answer": 0,
+    "note": "Planets beyond our solar system are called exoplanets.",
+    "source": "https://science.nasa.gov/solar-system/planets/",
+    "tier": "easy"
+  },
+  {
+    "question": "Which planet is named for the Roman goddess of love and beauty?",
+    "options": [
+      "Venus",
+      "Mercury",
+      "Mars",
+      "Neptune"
+    ],
+    "answer": 0,
+    "note": "Venus takes its name from the Roman goddess of love and beauty.",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "How many moons does Earth have?",
+    "options": [
+      "One",
+      "None",
+      "Two",
+      "Four"
+    ],
+    "answer": 0,
+    "note": "Earth has one moon.",
+    "source": "https://science.nasa.gov/earth/facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "What gas makes up most of Earth's near-surface atmosphere?",
+    "options": [
+      "Nitrogen",
+      "Oxygen",
+      "Hydrogen",
+      "Carbon dioxide"
+    ],
+    "answer": 0,
+    "note": "Nitrogen makes up about 78 percent.",
+    "source": "https://science.nasa.gov/earth/facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "When is the Earth-facing half of the Moon fully lit?",
+    "options": [
+      "Full moon",
+      "New moon",
+      "First quarter",
+      "Last quarter"
+    ],
+    "answer": 0,
+    "note": "At full moon the Earth-facing hemisphere is illuminated.",
+    "source": "https://science.nasa.gov/moon/facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "Which of these is officially recognized as a dwarf planet?",
+    "options": [
+      "Eris",
+      "Titan",
+      "Europa",
+      "Triton"
+    ],
+    "answer": 0,
+    "note": "NASA includes Eris among the recognized dwarf planets.",
+    "source": "https://science.nasa.gov/solar-system/planets/",
+    "tier": "easy"
+  },
+  {
+    "question": "What two elements make up most of the Sun?",
+    "options": [
+      "Hydrogen and helium",
+      "Oxygen and nitrogen",
+      "Iron and nickel",
+      "Carbon and oxygen"
+    ],
+    "answer": 0,
+    "note": "The Sun is mainly hydrogen and helium.",
+    "source": "https://science.nasa.gov/sun/facts/",
+    "tier": "easy"
+  },
+  {
+    "question": "A Martian year is closest to how many Earth days?",
+    "options": [
+      "687",
+      "365",
+      "225",
+      "88"
+    ],
+    "answer": 0,
+    "note": "Mars takes about 687 Earth days to orbit the Sun.",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "What is the great canyon system on Mars called?",
+    "options": [
+      "Valles Marineris",
+      "Olympus Mons",
+      "Hellas Planitia",
+      "Utopia Planitia"
+    ],
+    "answer": 0,
+    "note": "The canyon system is Valles Marineris.",
+    "source": "https://science.nasa.gov/mars/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "About how many Earth days make a Mercury year?",
+    "options": [
+      "88",
+      "59",
+      "176",
+      "225"
+    ],
+    "answer": 0,
+    "note": "Mercury circles the Sun in about 88 Earth days.",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "What is Venus's atmosphere mostly made of?",
+    "options": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Helium",
+      "Hydrogen"
+    ],
+    "answer": 0,
+    "note": "Carbon dioxide makes up most of Venus's atmosphere.",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which planet rotates once in roughly ten hours, the shortest day?",
+    "options": [
+      "Jupiter",
+      "Earth",
+      "Mercury",
+      "Mars"
+    ],
+    "answer": 0,
+    "note": "Jupiter's day is about 9.9 hours.",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "What is the largest moon in the solar system?",
+    "options": [
+      "Ganymede",
+      "Europa",
+      "Titan",
+      "Triton"
+    ],
+    "answer": 0,
+    "note": "Jupiter's Ganymede is the solar system's largest moon.",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which moon is the solar system's most volcanically active body?",
+    "options": [
+      "Io",
+      "Callisto",
+      "Titan",
+      "Phobos"
+    ],
+    "answer": 0,
+    "note": "Io is the most volcanically active body in the solar system.",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which planet has an average density lower than water?",
+    "options": [
+      "Saturn",
+      "Jupiter",
+      "Neptune",
+      "Earth"
+    ],
+    "answer": 0,
+    "note": "Saturn's average density is below water's.",
+    "source": "https://science.nasa.gov/saturn/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which planet was the first found with a telescope?",
+    "options": [
+      "Uranus",
+      "Neptune",
+      "Saturn",
+      "Jupiter"
+    ],
+    "answer": 0,
+    "note": "William Herschel found Uranus with a telescope in 1781.",
+    "source": "https://science.nasa.gov/uranus/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "What is Neptune's largest moon?",
+    "options": [
+      "Triton",
+      "Titan",
+      "Ganymede",
+      "Charon"
+    ],
+    "answer": 0,
+    "note": "Triton is Neptune's largest moon.",
+    "source": "https://science.nasa.gov/neptune/neptune-facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which is Pluto's largest moon?",
+    "options": [
+      "Charon",
+      "Nix",
+      "Hydra",
+      "Styx"
+    ],
+    "answer": 0,
+    "note": "Charon is Pluto's largest moon.",
+    "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which belt of icy bodies lies beyond Neptune's orbit?",
+    "options": [
+      "Kuiper Belt",
+      "Main asteroid belt",
+      "Van Allen belts",
+      "Orion Spur"
+    ],
+    "answer": 0,
+    "note": "The Kuiper Belt lies past Neptune.",
+    "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which two planets are the ice giants?",
+    "options": [
+      "Uranus and Neptune",
+      "Jupiter and Saturn",
+      "Earth and Mars",
+      "Venus and Mercury"
+    ],
+    "answer": 0,
+    "note": "Uranus and Neptune are the solar system's ice giants.",
+    "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "The Moon's surface gravity is closest to what fraction of Earth's?",
+    "options": [
+      "One-sixth",
+      "One-half",
+      "One-third",
+      "One-tenth"
+    ],
+    "answer": 0,
+    "note": "The Moon has about one-sixth of Earth's surface gravity.",
+    "source": "https://science.nasa.gov/moon/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "What is the Sun's visible surface layer called?",
+    "options": [
+      "Photosphere",
+      "Corona",
+      "Core",
+      "Radiative zone"
+    ],
+    "answer": 0,
+    "note": "The layer we see as the Sun's surface is the photosphere.",
+    "source": "https://science.nasa.gov/sun/facts/",
+    "tier": "medium"
+  },
+  {
+    "question": "Which Saturn moon has lakes and seas of liquid hydrocarbons?",
+    "options": [
+      "Titan",
+      "Enceladus",
+      "Mimas",
+      "Iapetus"
+    ],
+    "answer": 0,
+    "note": "Titan has lakes and seas containing methane and ethane.",
+    "source": "https://science.nasa.gov/saturn/moons/titan/",
+    "tier": "medium"
+  },
+  {
+    "question": "How long does Mercury take to rotate once relative to the stars?",
+    "options": [
+      "About 59 Earth days",
+      "About 24 hours",
+      "About 88 Earth days",
+      "About 243 Earth days"
+    ],
+    "answer": 0,
+    "note": "Mercury rotates about once every 59 Earth days, separate from its 88-day year.",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Which of these metals is named among the main ingredients of Mercury's exosphere?",
+    "options": [
+      "Sodium",
+      "Iron",
+      "Copper",
+      "Aluminum"
+    ],
+    "answer": 0,
+    "note": "NASA lists sodium among the main components of Mercury's exosphere.",
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "What acid forms the dense clouds of Venus?",
+    "options": [
+      "Sulfuric acid",
+      "Nitric acid",
+      "Hydrochloric acid",
+      "Acetic acid"
+    ],
+    "answer": 0,
+    "note": "Venus's dense clouds contain sulfuric acid.",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Which of these is longer on Venus?",
+    "options": [
+      "One rotation on its axis",
+      "One trip around the Sun",
+      "They are equally long",
+      "Neither takes more than an Earth day"
+    ],
+    "answer": 0,
+    "note": "A Venus rotation takes about 243 Earth days; its year takes about 225.",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "What named quasi-satellite is associated with Venus?",
+    "options": [
+      "Zoozve",
+      "Charon",
+      "Europa",
+      "Deimos"
+    ],
+    "answer": 0,
+    "note": "Zoozve is a quasi-satellite of Venus, not a moon.",
+    "source": "https://science.nasa.gov/venus/venus-facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Which gas makes Uranus look blue-green by absorbing red light?",
+    "options": [
+      "Methane",
+      "Oxygen",
+      "Nitrogen",
+      "Argon"
+    ],
+    "answer": 0,
+    "note": "Atmospheric methane absorbs red light.",
+    "source": "https://science.nasa.gov/uranus/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Who discovered Uranus in 1781?",
+    "options": [
+      "William Herschel",
+      "Galileo Galilei",
+      "Johannes Kepler",
+      "Christiaan Huygens"
+    ],
+    "answer": 0,
+    "note": "William Herschel discovered Uranus in 1781.",
+    "source": "https://science.nasa.gov/uranus/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "What makes Triton's orbit retrograde?",
+    "options": [
+      "It goes against Neptune's rotation",
+      "It matches Neptune's rotation at the equator",
+      "It crosses only above Neptune's north pole",
+      "It stays fixed over one point"
+    ],
+    "answer": 0,
+    "note": "Triton orbits in the direction opposite Neptune's rotation.",
+    "source": "https://science.nasa.gov/neptune/neptune-facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "How long is a year on Neptune, approximately?",
+    "options": [
+      "165 Earth years",
+      "84 Earth years",
+      "30 Earth years",
+      "12 Earth years"
+    ],
+    "answer": 0,
+    "note": "Neptune takes about 165 Earth years to orbit the Sun.",
+    "source": "https://science.nasa.gov/neptune/neptune-facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Which spacecraft flew past Neptune in 1989?",
+    "options": [
+      "Voyager 2",
+      "Pioneer 10",
+      "Cassini",
+      "Mariner 10"
+    ],
+    "answer": 0,
+    "note": "Voyager 2 flew past Neptune in 1989.",
+    "source": "https://science.nasa.gov/neptune/neptune-facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Why does Charon stay over the same part of Pluto's sky?",
+    "options": [
+      "Its orbital period equals Pluto's rotation period",
+      "It does not rotate or orbit",
+      "Its orbit lasts one Pluto year",
+      "It orbits the Sun rather than Pluto"
+    ],
+    "answer": 0,
+    "note": "Charon orbits Pluto in the same time that Pluto rotates.",
+    "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "What is the main component of Pluto's thin atmosphere?",
+    "options": [
+      "Nitrogen",
+      "Oxygen",
+      "Carbon dioxide",
+      "Helium"
+    ],
+    "answer": 0,
+    "note": "Molecular nitrogen is the main component.",
+    "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "What year did the International Astronomical Union reclassify Pluto?",
+    "options": [
+      "2006",
+      "1930",
+      "1977",
+      "2015"
+    ],
+    "answer": 0,
+    "note": "The reclassification happened in 2006.",
+    "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Who discovered Ceres in 1801?",
+    "options": [
+      "Giuseppe Piazzi",
+      "Edmond Halley",
+      "Clyde Tombaugh",
+      "Urbain Le Verrier"
+    ],
+    "answer": 0,
+    "note": "Giuseppe Piazzi spotted Ceres in 1801.",
+    "source": "https://science.nasa.gov/dwarf-planets/ceres/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Which layer of the Sun is conspicuous around the Moon during a total eclipse?",
+    "options": [
+      "Corona",
+      "Core",
+      "Radiative zone",
+      "Photosphere"
+    ],
+    "answer": 0,
+    "note": "A total solar eclipse lets us see the outer corona around the Moon.",
+    "source": "https://science.nasa.gov/sun/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Why do sunspots look darker than their surroundings?",
+    "options": [
+      "They are cooler than nearby photosphere",
+      "They are holes through to empty space",
+      "They reflect more visible light",
+      "They are pieces of intervening shadow"
+    ],
+    "answer": 0,
+    "note": "Sunspots are cooler patches of the photosphere.",
+    "source": "https://science.nasa.gov/sun/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Which feature is a cloud of magnetized particles ejected from the Sun?",
+    "options": [
+      "Coronal mass ejection",
+      "Sunspot",
+      "Solar eclipse",
+      "Planetary transit"
+    ],
+    "answer": 0,
+    "note": "A coronal mass ejection sends magnetized particles outward.",
+    "source": "https://science.nasa.gov/sun/facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "Which proposed cloud of icy bodies lies beyond the Kuiper Belt?",
+    "options": [
+      "Oort Cloud",
+      "Orion Nebula",
+      "Van Allen belt",
+      "Main asteroid belt"
+    ],
+    "answer": 0,
+    "note": "NASA describes the hypothesized Oort Cloud beyond the Kuiper Belt.",
+    "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
+    "tier": "hard"
+  },
+  {
+    "question": "What is the name of the Milky Way spur that contains the Sun?",
+    "options": [
+      "Orion Spur",
+      "Perseus Arm",
+      "Scutum–Centaurus Arm",
+      "Norma Arm"
+    ],
+    "answer": 0,
+    "note": "The Sun lies in the Orion Spur.",
+    "source": "https://science.nasa.gov/sun/facts/",
+    "tier": "hard"
+  }
 ]
