@@ -57,7 +57,11 @@ function finish(){
   actions.append(share,retry);panel.append(actions,notice);
   const details=el('details'),summary=el('summary','Review answers and NASA sources'),list=el('ol');questions.forEach(q=>{const li=el('li',q.note+' ');li.append(source(q));list.append(li);});details.append(summary,list);panel.append(details);game.replaceChildren(panel);title.focus({preventScroll:true});window.scrollTo(0,0);
 }
-fetch('./questions.json').then(r=>{if(!r.ok)throw Error('Questions unavailable');return r.json();}).then(data=>{if(!Array.isArray(data)||data.length<60||new Set(data.map(q=>q.question)).size!==data.length||tiers.some(t=>data.filter(q=>q.tier===t).length<20)||!data.every(q=>typeof q.question==='string'&&typeof q.note==='string'&&tiers.includes(q.tier)&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4&&q.source.startsWith('https://')))throw Error('Invalid questions');bank=data;newRound();}).catch(()=>{game.setAttribute('aria-busy','false');game.replaceChildren(el('p','Questions could not load. Refresh the page to try again.','panel'));});
+const DATA_VERSION='v2';
+function loadQuestions(v){return fetch('./questions.json?'+v).then(r=>{if(!r.ok)throw Error('Questions unavailable');return r.json();}).then(data=>{if(!Array.isArray(data)||data.length<60||new Set(data.map(q=>q.question)).size!==data.length||tiers.some(t=>data.filter(q=>q.tier===t).length<20)||!data.every(q=>typeof q.question==='string'&&typeof q.note==='string'&&tiers.includes(q.tier)&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4&&q.source.startsWith('https://')))throw Error('Invalid questions');bank=data;newRound();});}
+function loadFailed(){game.setAttribute('aria-busy','false');const wrap=el('div','','panel');const msg=el('p','Something went wrong loading the questions. That is on us, not you.');const btn=el('button','Try again','primary');btn.type='button';btn.onclick=()=>{game.setAttribute('aria-busy','true');game.replaceChildren(el('p','Loading the questions again.','panel'));start(DATA_VERSION+'-'+Date.now());};wrap.append(msg,btn);game.replaceChildren(wrap);}
+function start(v){return loadQuestions(v).catch(loadFailed);}
+start(DATA_VERSION);
 </script>
 <script data-goatcounter="https://coldstartkits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
