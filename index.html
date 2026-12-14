@@ -36,15 +36,19 @@
 'use strict';
 const game=document.querySelector('#game');
 const tiers=['easy','medium','hard'], take=[6,7,7], tierName={easy:'Warm-up',medium:'Main round',hard:'Hard round'};
-let bank=[], questions=[], index=0, picked=null, results=[], previous='';
-function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function orderKey(items){return items.map(q=>q.question).join('\n');}
-function newRound(focus=false){
- let fresh=[];
- do {fresh=tiers.flatMap((tier,i)=>shuffle(bank.filter(q=>q.tier===tier)).slice(0,take[i]));} while(orderKey(fresh)===previous);
+let bank=[], questions=[], index=0, picked=null, results=[], previous='', roundSeed=0, bankVersion='';
+function shuffle(list,rng){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function randomSeed(){return crypto.getRandomValues(new Uint32Array(1))[0];}
+function seeded(seed){let x=seed>>>0;return()=>{x=(x+0x6d2b79f5)>>>0;let t=Math.imul(x^(x>>>15),x|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
+function fingerprint(data){let h=2166136261;for(const c of JSON.stringify(data))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(36);}
+function orderKey(items){return items.map(q=>q.question).sort().join('\n');}
+function challenge(){const u=new URL('.',location.href);u.hash=`round=${bankVersion}.${roundSeed.toString(36)}`;return u;}
+function newRound(focus=false, requested=null){
+ let fresh=[],rng;
+ do {roundSeed=requested??randomSeed();rng=seeded(roundSeed);fresh=tiers.flatMap((tier,i)=>shuffle(bank.filter(q=>q.tier===tier),rng).slice(0,take[i]));} while(requested===null&&orderKey(fresh)===previous);
  previous=orderKey(fresh);
- questions=fresh.map(q=>{const correct=q.options[q.answer], options=shuffle(q.options);return {...q,options,answer:options.indexOf(correct)};});
- index=0;picked=null;results=[];show(focus);
+ questions=fresh.map(q=>{const correct=q.options[q.answer],options=shuffle(q.options,rng);return {...q,options,answer:options.indexOf(correct)};});
+ history.replaceState(null,'',challenge());index=0;picked=null;results=[];show(focus);
 }
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 function source(q){const a=el('a','NASA source');a.href=q.source;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','NASA source for '+q.question);return a;}
@@ -64,16 +68,16 @@ function show(focus=false){
 function finish(){
   const total=results.filter(Boolean).length,panel=el('section',undefined,'panel result');
   const byTier=tiers.map(t=>{const indices=questions.flatMap((q,i)=>q.tier===t?[i]:[]);return `${tierName[t]} ${indices.filter(i=>results[i]).length}/${indices.length}`;}).join(' · ');
-  panel.append(el('p','Orbit complete','tag'));const title=el('h2','Your score');title.tabIndex=-1;panel.append(title,el('div',`${total}/${questions.length}`,'score'),el('p','One trip around the solar system. No spoilers in your share card.','dim'),el('p',byTier,'dim'));
+  panel.append(el('p','Orbit complete','tag'));const title=el('h2','Your score');title.tabIndex=-1;panel.append(title,el('div',`${total}/${questions.length}`,'score'),el('p','One trip around the solar system. Share this exact round without revealing the answers.','dim'),el('p',byTier,'dim'));
   const dots=el('div',undefined,'dots');dots.setAttribute('aria-label',results.map((v,i)=>`Question ${i+1}: ${v?'correct':'incorrect'}`).join(', '));dots.setAttribute('role','img');results.forEach(v=>dots.append(el('span',v?'✓':'×',v?'dot':'dot miss')));panel.append(dots);
   const actions=el('div',undefined,'actions'),share=el('button','Share score','primary'),retry=el('button','New round');share.type=retry.type='button';retry.onclick=()=>newRound(true);
   const notice=el('p',undefined,'feedback');notice.id='notice';notice.setAttribute('role','status');
-  share.onclick=async()=>{const url=new URL('.',location.href).href;const text=`Orbital Pop Quiz · ${total}/${questions.length}\n${results.map(x=>x?'🟩':'⬛').join('')}\n${url}`;try{if(navigator.share){await navigator.share({text});notice.textContent='Score shared.';return;}if(navigator.clipboard){await navigator.clipboard.writeText(text);notice.textContent='Score copied.';return;}}catch(e){if(e.name==='AbortError')return;}let box=panel.querySelector('textarea');if(!box){box=el('textarea');box.readOnly=true;box.rows=3;box.setAttribute('aria-label','Score to copy');notice.after(box);}box.value=text;notice.textContent='Select and copy your score.';box.focus();box.select();};
+  share.onclick=async()=>{const url=challenge().href;const text=`Orbital Pop Quiz · ${total}/${questions.length}\n${results.map(x=>x?'🟩':'⬛').join('')}\n${url}`;try{if(navigator.share){await navigator.share({text});notice.textContent='Score shared.';return;}if(navigator.clipboard){await navigator.clipboard.writeText(text);notice.textContent='Score copied.';return;}}catch(e){if(e.name==='AbortError')return;}let box=panel.querySelector('textarea');if(!box){box=el('textarea');box.readOnly=true;box.rows=3;box.setAttribute('aria-label','Score to copy');notice.after(box);}box.value=text;notice.textContent='Select and copy your score.';box.focus();box.select();};
   actions.append(share,retry);panel.append(actions,notice);
   const details=el('details'),summary=el('summary','Review answers and NASA sources'),list=el('ol');questions.forEach(q=>{const li=el('li',q.note+' ');li.append(source(q));list.append(li);});details.append(summary,list);panel.append(details);game.replaceChildren(panel);title.focus({preventScroll:true});window.scrollTo(0,0);
 }
 const DATA_VERSION='v2';
-function loadQuestions(v){return fetch('./questions.json?'+v).then(r=>{if(!r.ok)throw Error('Questions unavailable');return r.json();}).then(data=>{if(!Array.isArray(data)||data.length<60||new Set(data.map(q=>q.question)).size!==data.length||tiers.some(t=>data.filter(q=>q.tier===t).length<20)||!data.every(q=>typeof q.question==='string'&&typeof q.note==='string'&&tiers.includes(q.tier)&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4&&q.source.startsWith('https://')))throw Error('Invalid questions');bank=data;newRound();});}
+function loadQuestions(v){return fetch('./questions.json?'+v).then(r=>{if(!r.ok)throw Error('Questions unavailable');return r.json();}).then(data=>{if(!Array.isArray(data)||data.length<60||new Set(data.map(q=>q.question)).size!==data.length||tiers.some(t=>data.filter(q=>q.tier===t).length<20)||!data.every(q=>typeof q.question==='string'&&typeof q.note==='string'&&tiers.includes(q.tier)&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4&&q.source.startsWith('https://')))throw Error('Invalid questions');bank=data;bankVersion=fingerprint(data);const key=new URLSearchParams(location.hash.slice(1)).get('round');const valid=key?.match(/^([0-9a-z]+)\.([0-9a-z]{1,7})$/);const value=valid?parseInt(valid[2],36):null;if(valid&&valid[1]===bankVersion&&value<=4294967295)newRound(false,value);else {newRound();if(key){const alert=el('p','That round has changed. Here’s a fresh one to play.','feedback');game.prepend(alert);}}});}
 function loadFailed(){game.setAttribute('aria-busy','false');const wrap=el('div','','panel');const msg=el('p','Something went wrong loading the questions. That is on us, not you.');const btn=el('button','Try again','primary');btn.type='button';btn.onclick=()=>{game.setAttribute('aria-busy','true');game.replaceChildren(el('p','Loading the questions again.','panel'));start(DATA_VERSION+'-'+Date.now());};wrap.append(msg,btn);game.replaceChildren(wrap);}
 function start(v){return loadQuestions(v).catch(loadFailed);}
 start(DATA_VERSION);
