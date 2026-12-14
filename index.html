@@ -36,19 +36,22 @@
 'use strict';
 const game=document.querySelector('#game');
 const tiers=['easy','medium','hard'], take=[6,7,7], tierName={easy:'Warm-up',medium:'Main round',hard:'Hard round'};
-let bank=[], questions=[], index=0, picked=null, results=[], previous='', roundSeed=0, bankVersion='';
+let bank=[], questions=[], index=0, picked=null, results=[], previous='', roundSeed=0, bankVersion='', choices=[], resumed=false;
 function shuffle(list,rng){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function randomSeed(){return crypto.getRandomValues(new Uint32Array(1))[0];}
 function seeded(seed){let x=seed>>>0;return()=>{x=(x+0x6d2b79f5)>>>0;let t=Math.imul(x^(x>>>15),x|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
 function fingerprint(data){let h=2166136261;for(const c of JSON.stringify(data))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(36);}
 function orderKey(items){return items.map(q=>q.question).sort().join('\n');}
 function challenge(){const u=new URL('.',location.href);u.hash=`round=${bankVersion}.${roundSeed.toString(36)}`;return u;}
+function progressKey(){return `quiz-progress:${bankVersion}:${roundSeed}`;}
+function save(){try{sessionStorage.setItem(progressKey(),JSON.stringify({index,choices}));}catch{}}
+function restore(){try{const p=JSON.parse(sessionStorage.getItem(progressKey()));if(!p||!Array.isArray(p.choices)||p.choices.length>questions.length||!Number.isInteger(p.index)||p.index<0||p.index>questions.length||p.choices.length<p.index||p.choices.length>p.index+1||!p.choices.every(i=>Number.isInteger(i)&&i>=0&&i<4))return;index=p.index;choices=p.choices;results=choices.map((v,i)=>v===questions[i].answer);picked=choices.length>index?choices[index]:null;resumed=choices.length>0;}catch{}}
 function newRound(focus=false, requested=null){
  let fresh=[],rng;
  do {roundSeed=requested??randomSeed();rng=seeded(roundSeed);fresh=tiers.flatMap((tier,i)=>shuffle(bank.filter(q=>q.tier===tier),rng).slice(0,take[i]));} while(requested===null&&orderKey(fresh)===previous);
  previous=orderKey(fresh);
  questions=fresh.map(q=>{const correct=q.options[q.answer],options=shuffle(q.options,rng);return {...q,options,answer:options.indexOf(correct)};});
- history.replaceState(null,'',challenge());index=0;picked=null;results=[];show(focus);
+ history.replaceState(null,'',challenge());index=0;picked=null;results=[];choices=[];resumed=false;if(requested!==null)restore();show(focus);
 }
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 function source(q){const a=el('a','NASA source');a.href=q.source;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','NASA source for '+q.question);return a;}
@@ -58,12 +61,13 @@ function show(focus=false){
   const track=el('div',undefined,'track');track.setAttribute('aria-hidden','true');const fill=el('div',undefined,'fill');fill.style.width=`${100*(index+1)/questions.length}%`;track.append(fill);
   const panel=el('section',undefined,'panel'), title=el('h2',q.question);title.tabIndex=-1;panel.append(title);
   const list=el('div',undefined,'choices'), response=el('p',undefined,'feedback');response.setAttribute('role','status');
+  function reveal(i){const ok=i===q.answer;buttons.forEach((node,j)=>{node.disabled=true;if(j===q.answer){node.classList.add('right');node.append(document.createTextNode(' ✓'));}else if(j===i){node.classList.add('wrong');node.append(document.createTextNode(' ✕'));}});response.append(el('strong',ok?'Correct. ':'Not quite. '),document.createTextNode(q.note+' '),source(q));const next=el('button',index===questions.length-1?'See my score':'Next question','primary wide');next.type='button';next.onclick=()=>{index++;picked=null;save();show(true);};const actions=el('div',undefined,'actions');actions.append(next);panel.append(actions);return next;}
   const buttons=q.options.map((opt,i)=>{
     const b=el('button');b.type='button';const key=el('span',String.fromCharCode(65+i),'letter');key.setAttribute('aria-hidden','true');b.append(key,document.createTextNode(opt));
-    b.onclick=()=>{if(picked!==null)return;picked=i;const ok=i===q.answer;results.push(ok);buttons.forEach((node,j)=>{node.disabled=true;if(j===q.answer){node.classList.add('right');node.append(document.createTextNode(' ✓'));}else if(j===i){node.classList.add('wrong');node.append(document.createTextNode(' ✕'));}});response.append(el('strong',ok?'Correct. ':'Not quite. '),document.createTextNode(q.note+' '),source(q));const next=el('button',index===questions.length-1?'See my score':'Next question','primary wide');next.type='button';next.onclick=()=>{index++;picked=null;show(true);};const actions=el('div',undefined,'actions');actions.append(next);panel.append(actions);next.focus();};
+    b.onclick=()=>{if(picked!==null)return;picked=i;choices.push(i);results.push(i===q.answer);save();reveal(i).focus();};
     list.append(b);return b;
   });
-  panel.append(list,response);game.replaceChildren(meta,track,panel);game.setAttribute('aria-busy','false');if(focus){title.focus({preventScroll:true});window.scrollTo(0,0);}
+  panel.append(list,response);const savedNext=picked===null?null:reveal(picked);game.replaceChildren(meta,track,panel);if(resumed){const msg=el('p','Picked up where you left off in this tab.','feedback');game.prepend(msg);resumed=false;}if(savedNext&&focus)savedNext.focus();game.setAttribute('aria-busy','false');if(focus){title.focus({preventScroll:true});window.scrollTo(0,0);}
 }
 function finish(){
   const total=results.filter(Boolean).length,panel=el('section',undefined,'panel result');
