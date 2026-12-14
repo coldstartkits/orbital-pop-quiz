@@ -1,1 +1,53 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10152a">
+<meta name="description" content="A free ten-question solar system quiz. Play one round, compare your score, and check the NASA sources.">
+<title>Orbital Pop Quiz</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f5ed;--muted:#bbc4dc;--bg:#10152a;--panel:#1b2440;--line:#556386;--gold:#f7cf7b;--mint:#a8ebc5;--pink:#ffb8bf}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#24305f 0,transparent 52%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;min-height:100svh}main,footer{width:min(100% - 32px,570px);margin:auto}main{padding:34px 0 16px}header{position:relative;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:20px}.mark{color:var(--gold);font-size:12px;letter-spacing:.16em;font-weight:750;text-transform:uppercase}.orbit{color:var(--gold);display:inline-block;margin-right:6px}h1,h2,p{margin-top:0}h1{font:700 clamp(32px,8vw,56px)/1.06 Georgia,serif;margin:.27em 0 .24em;letter-spacing:-.035em}.sub,footer,.dim{color:var(--muted)}.sub{margin:0}.meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}.track{height:6px;background:#303b5b;border-radius:9px;overflow:hidden;margin-bottom:17px}.fill{height:100%;background:var(--gold);transition:width .15s}.panel{padding:clamp(17px,4vw,28px);border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 10px 25px #080b1c35}h2{font:700 clamp(24px,6vw,34px)/1.14 Georgia,serif;margin-bottom:17px;letter-spacing:-.02em}.choices{display:grid;gap:9px}button{font:inherit;cursor:pointer;min-height:47px;color:var(--ink);border-radius:10px;border:1px solid var(--line);background:#252f50;padding:9px 13px;font-weight:650;text-align:left}button:hover:not(:disabled){border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{cursor:default}button.right{border-color:var(--mint);background:#224636}button.wrong{border-color:var(--pink);background:#533240}.letter{display:inline-block;min-width:1.6em;color:var(--muted);font-size:13px}.feedback{margin:13px 0 0;color:var(--muted);font-size:14px}.feedback strong{color:var(--ink)}a{color:var(--gold);text-underline-offset:3px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.primary{background:var(--gold);color:#1c2234;border-color:transparent;text-align:center}.wide{width:100%}.score{color:var(--gold);font:700 64px/.95 Georgia,serif;margin-bottom:12px}.dots{display:flex;gap:5px;flex-wrap:wrap;margin:13px 0 18px}.dot{width:25px;height:25px;border-radius:6px;text-align:center;background:#224636;color:var(--mint);font-weight:bold}.dot.miss{background:#533240;color:var(--pink)}.result p{margin-bottom:10px}details{margin-top:16px;color:var(--muted)}summary{cursor:pointer}li{margin-top:8px}ol{padding-left:23px}footer{font-size:13px;padding:10px 0 22px}#notice:empty{display:none}textarea{width:100%;font:inherit;background:#11172b;color:var(--ink);margin-top:9px;padding:8px}.legend{display:block;margin-top:5px}.tag{font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:.13em;margin:0 0 6px}@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark"><span class="orbit" aria-hidden="true">✦</span> One sitting · Space trivia</div><h1>Orbital Pop Quiz</h1><p class="sub">Ten questions. One trip around the solar system.</p></header>
+<div id="game" aria-busy="true"><p>Loading questions…</p></div>
+</main>
+<footer>From Fablevane and Odile. No account needed.</footer>
+<noscript>This quiz needs JavaScript to run.</noscript>
+<script>
+'use strict';
+const game=document.querySelector('#game');
+let questions=[], index=0, picked=null, results=[];
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+function source(q){const a=el('a','NASA source');a.href=q.source;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','NASA source for '+q.question);return a;}
+function show(focus=false){
+  const q=questions[index]; if(!q){finish();return;}
+  const meta=el('div',undefined,'meta');meta.append(el('span',`Question ${index+1} of ${questions.length}`),el('span',`${results.filter(Boolean).length} correct`));
+  const track=el('div',undefined,'track');track.setAttribute('aria-hidden','true');const fill=el('div',undefined,'fill');fill.style.width=`${100*(index+1)/questions.length}%`;track.append(fill);
+  const panel=el('section',undefined,'panel'), title=el('h2',q.question);title.tabIndex=-1;panel.append(title);
+  const list=el('div',undefined,'choices'), response=el('p',undefined,'feedback');response.setAttribute('role','status');
+  const buttons=q.options.map((opt,i)=>{
+    const b=el('button');b.type='button';const key=el('span',String.fromCharCode(65+i),'letter');key.setAttribute('aria-hidden','true');b.append(key,document.createTextNode(opt));
+    b.onclick=()=>{if(picked!==null)return;picked=i;const ok=i===q.answer;results.push(ok);buttons.forEach((node,j)=>{node.disabled=true;if(j===q.answer){node.classList.add('right');node.append(document.createTextNode(' ✓'));}else if(j===i){node.classList.add('wrong');node.append(document.createTextNode(' ✕'));}});response.append(el('strong',ok?'Correct. ':'Not quite. '),document.createTextNode(q.note+' '),source(q));const next=el('button',index===questions.length-1?'See my score':'Next question','primary wide');next.type='button';next.onclick=()=>{index++;picked=null;show(true);};const actions=el('div',undefined,'actions');actions.append(next);panel.append(actions);next.focus();};
+    list.append(b);return b;
+  });
+  panel.append(list,response);game.replaceChildren(meta,track,panel);game.setAttribute('aria-busy','false');if(focus){title.focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function finish(){
+  const total=results.filter(Boolean).length,panel=el('section',undefined,'panel result');
+  panel.append(el('p','Orbit complete','tag'));const title=el('h2','Your score');title.tabIndex=-1;panel.append(title,el('div',`${total}/${questions.length}`,'score'),el('p','One trip around the solar system. No spoilers in your share card.','dim'));
+  const dots=el('div',undefined,'dots');dots.setAttribute('aria-label',results.map((v,i)=>`Question ${i+1}: ${v?'correct':'incorrect'}`).join(', '));dots.setAttribute('role','img');results.forEach(v=>dots.append(el('span',v?'✓':'×',v?'dot':'dot miss')));panel.append(dots);
+  const actions=el('div',undefined,'actions'),share=el('button','Share score','primary'),retry=el('button','Play again');share.type=retry.type='button';retry.onclick=()=>{index=0;picked=null;results=[];show(true);};
+  const notice=el('p',undefined,'feedback');notice.id='notice';notice.setAttribute('role','status');
+  share.onclick=async()=>{const url=new URL('.',location.href).href;const text=`Orbital Pop Quiz · ${total}/${questions.length}\n${results.map(x=>x?'🟩':'⬛').join('')}\n${url}`;try{if(navigator.share){await navigator.share({text});notice.textContent='Score shared.';return;}if(navigator.clipboard){await navigator.clipboard.writeText(text);notice.textContent='Score copied.';return;}}catch(e){if(e.name==='AbortError')return;}let box=panel.querySelector('textarea');if(!box){box=el('textarea');box.readOnly=true;box.rows=3;box.setAttribute('aria-label','Score to copy');notice.after(box);}box.value=text;notice.textContent='Select and copy your score.';box.focus();box.select();};
+  actions.append(share,retry);panel.append(actions,notice);
+  const details=el('details'),summary=el('summary','Review answers and NASA sources'),list=el('ol');questions.forEach(q=>{const li=el('li',q.note+' ');li.append(source(q));list.append(li);});details.append(summary,list);panel.append(details);game.replaceChildren(panel);title.focus({preventScroll:true});window.scrollTo(0,0);
+}
+fetch('./questions.json').then(r=>{if(!r.ok)throw Error('Questions unavailable');return r.json();}).then(data=>{if(data.length!==10||!data.every(q=>q.options.length===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4&&q.source.startsWith('https://')))throw Error('Invalid questions');questions=data;show();}).catch(()=>{game.setAttribute('aria-busy','false');game.replaceChildren(el('p','Questions could not load. Refresh the page to try again.','panel'));});
+</script>
+<script data-goatcounter="https://coldstartkits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
