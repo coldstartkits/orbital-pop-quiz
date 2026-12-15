@@ -53,7 +53,7 @@ function newRound(focus=false, requested=null){
  do {roundSeed=requested??randomSeed();rng=seeded(roundSeed);fresh=tiers.flatMap((tier,i)=>shuffle(bank.filter(q=>q.tier===tier),rng).slice(0,take[i]));} while(requested===null&&orderKey(fresh)===previous);
  previous=orderKey(fresh);
  questions=fresh.map(q=>{const correct=q.options[q.answer],options=shuffle(q.options,rng);return {...q,options,answer:options.indexOf(correct)};});
- history.replaceState(null,'',challenge());index=0;picked=null;results=[];choices=[];resumed=false;if(requested!==null)restore();show(focus);
+ const roundURL=challenge();roundURL.search=location.search;history.replaceState(null,'',roundURL);index=0;picked=null;results=[];choices=[];resumed=false;if(requested!==null)restore();show(focus);
 }
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 function source(q){const a=el('a','NASA source');a.href=q.source;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','NASA source for '+q.question);return a;}
